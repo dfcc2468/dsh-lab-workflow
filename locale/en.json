@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Lab workflow",
+    "description": "Turn assigned documents into archivable lab reports: inbox scanning, docx parsing, uniform screenshots, deterministic filling, PDF review and an archive index.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "dshExe": "C:\\Path\\To\\DeepSeek Harness\\DeepSeek Harness.exe",
+  "bin": "C:\\Path\\To\\DeepSeek Harness\\resources\\app.asar\\dsh\\node_modules\\@deepseek-ai\\dsh\\lib\\bin.js",
+  "workspace": "C:\\Path\\To\\作业",
+  "task": "按 lab-workflow 技能处理 待完成 目录下的所有作业文档：建档、解析、解题与截图、填写报告、回检、归档；完成后输出归档摘要。重复文档不要删除，归档时自动加计数。"
+}

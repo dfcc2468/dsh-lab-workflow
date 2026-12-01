@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "实验作业流程",
+    "description": "把老师下发的文档变成可归档的实验报告：收件扫描、docx 解析、统一截图、确定性填写、PDF 回检与归档索引。",
+    "detail": "docs/DETAIL.md"
+  }
+}

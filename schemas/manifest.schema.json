@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest.schema.json",
+  "title": "manifest.json",
+  "description": "每个 job 的状态机与产物登记，断点续跑的唯一依据。",
+  "type": "object",
+  "required": ["version", "jobId", "created", "status", "doc", "problems", "gaps", "stages"],
+  "properties": {
+    "version": { "const": 1 },
+    "jobId": { "type": "string" },
+    "created": { "type": "string", "format": "date-time" },
+    "updated": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["new", "parsed", "running", "filled", "checked", "verified", "archived", "failed", "cancelled"] },
+    "doc": {
+      "type": "object",
+      "required": ["path", "hash"],
+      "properties": {
+        "path": { "type": "string" },
+        "hash": { "type": "string" },
+        "originalName": { "type": "string" },
+        "normalizedPath": { "type": "string" },
+        "materialsDir": { "type": "string" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "description": "最近一次 lab_check 的摘要",
+      "properties": {
+        "pageCount": { "type": "number" },
+        "errorCount": { "type": "number" },
+        "warnCount": { "type": "number" },
+        "at": { "type": "string" }
+      }
+    },
+    "course": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "labNo": { "type": "number" },
+        "className": { "type": "string" },
+        "studentNo": { "type": "string" },
+        "studentName": { "type": "string" },
+        "teacher": { "type": "string" },
+        "place": { "type": "string" },
+        "date": { "type": "string" },
+        "confidence": { "enum": ["high", "low"] }
+      }
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["no", "status"],
+        "properties": {
+          "no": { "type": "number" },
+          "title": { "type": "string" },
+          "status": { "enum": ["pending", "running", "done", "failed", "blocked"] },
+          "codeFiles": { "type": "array", "items": { "type": "string" } },
+          "outputs": { "type": "array", "items": { "type": "string" } },
+          "shots": { "type": "array", "items": { "type": "string" } },
+          "answer": { "type": "string" },
+          "issues": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "question", "asked"],
+        "properties": {
+          "key": { "type": "string" },
+          "problemNo": { "type": "number" },
+          "question": { "type": "string" },
+          "asked": { "type": "boolean" },
+          "answer": { "type": "string" }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "docx": { "type": "string" },
+        "zip": { "type": "string" },
+        "preview": { "type": "string" },
+        "originalsDir": { "type": "string" }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "at"],
+        "properties": {
+          "name": { "type": "string" },
+          "status": { "enum": ["pending", "running", "done", "failed", "skipped"] },
+          "at": { "type": "string", "format": "date-time" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "properties": {
+        "dir": { "type": "string" },
+        "indexLine": { "type": "object" },
+        "archivedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "result.schema.json",
+  "title": "subagent result",
+  "description": "文档级子代返回给总代的唯一契约。只回路径与状态，不回正文。",
+  "type": "object",
+  "required": ["jobId", "docStatus", "problems"],
+  "properties": {
+    "jobId": { "type": "string" },
+    "docStatus": { "enum": ["filled", "checked", "failed", "blocked"] },
+    "finalDocx": { "type": "string" },
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["no", "status"],
+        "properties": {
+          "no": { "type": "number" },
+          "status": { "enum": ["done", "failed", "blocked"] },
+          "shots": { "type": "array", "items": { "type": "string" } },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "question"],
+        "properties": {
+          "key": { "type": "string" },
+          "problemNo": { "type": "number" },
+          "question": { "type": "string" },
+          "default": { "type": "string" }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "detail"],
+        "properties": {
+          "kind": { "type": "string" },
+          "page": { "type": "number" },
+          "detail": { "type": "string" }
+        }
+      }
+    }
+  }
+}

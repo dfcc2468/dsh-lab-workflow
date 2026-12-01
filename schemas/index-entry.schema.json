@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "index-entry.schema.json",
+  "title": "已完成/index.jsonl 的一行",
+  "description": "只由 lab_archive 追加；lab_query 只读。",
+  "type": "object",
+  "required": ["jobId", "course", "labNo", "archivedAt", "status"],
+  "properties": {
+    "jobId": { "type": "string" },
+    "course": { "type": "string" },
+    "labNo": { "type": "number" },
+    "title": { "type": "string" },
+    "jobName": { "type": "string" },
+    "problems": { "type": "number" },
+    "docx": { "type": "string" },
+    "zip": { "type": "string" },
+    "preview": { "type": "string" },
+    "originalsDir": { "type": "string" },
+    "archivedAt": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["ok", "partial"] },
+    "note": { "type": "string" }
+  }
+}
